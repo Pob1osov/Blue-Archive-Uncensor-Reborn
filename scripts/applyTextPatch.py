@@ -845,7 +845,9 @@ def verify(db_path: Path) -> None:
 
     con.close()
 
-    if sum(years.values()) < 200:
+    # 2026-11-30：YEAR_RULES 已停用（保留官方「第N年」），
+    # 有规则才校验覆盖率；无规则时不应报错。
+    if YEAR_RULES and sum(years.values()) < 200:
         raise RuntimeError(f"学年标签覆盖不足: {years}")
 
     if suffix_left:
