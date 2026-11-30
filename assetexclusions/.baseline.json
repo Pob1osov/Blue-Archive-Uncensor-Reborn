@@ -1,16 +1,4 @@
 {
-  "uis-01_common-03_nonequipment-_mxload-textures-2026-06-04_assets_all_2254605384.bundle": {
-    "based_on": "upstream-up",
-    "note": "采用 UP 主的真彩色日服贴图版本（含 VICTORY/CONTINUE/WARNING 等角标）。贴图集合与官方 202611051844 完全一致，已校验结构兼容。"
-  },
-  "prologdepengroup-assets-_mx-addressableasset-uis-_mxprolog-2026-06-04_assets_all_2652531122.bundle": {
-    "based_on": "upstream-up",
-    "note": "采用 UP 主的真彩色日服贴图版本（含 VICTORY/CONTINUE/WARNING 等角标）。贴图集合与官方 202611051844 完全一致，已校验结构兼容。"
-  },
-  "prologgroup-assets-_mx-addressableasset-uis-00_images-imagefont-_mxprolog-2026-06-04_assets_all_2403408782.bundle": {
-    "based_on": "upstream-up",
-    "note": "采用 UP 主的真彩色日服贴图版本（含 VICTORY/CONTINUE/WARNING 等角标）。贴图集合与官方 202611051844 完全一致，已校验结构兼容。"
-  },
   "assets-_mx-spinecharacters-ako_spr-_mxdependency-textassets-2026-06-04_assets_all_1901196531.bundle": {
     "based_on": "5a4999bd4eb0",
     "note": "上游 dev-r2 spine 立绘反和谐包（日服原装高分辨率贴图 + 对应 skel/atlas），整包替换；已按当前官方 Crc 登记。"
@@ -179,8 +167,24 @@
     "based_on": "cfc6e2ddc9c6",
     "note": "上游 dev-r2 spine 立绘反和谐包（日服原装高分辨率贴图 + 对应 skel/atlas），整包替换；已按当前官方 Crc 登记。"
   },
+  "prologdepengroup-assets-_mx-addressableasset-uis-_mxprolog-2026-06-04_assets_all_2652531122.bundle": {
+    "based_on": "upstream-up",
+    "note": "采用 UP 主的真彩色日服贴图版本（含 VICTORY/CONTINUE/WARNING 等角标）。贴图集合与官方 202611051844 完全一致，已校验结构兼容。"
+  },
   "prologdepengroup-assets-_mx-spinecharacters-hasumi_spr-_mxprolog-2026-06-04_assets_all_1982430108.bundle": {
     "based_on": "6c977feadc46",
     "note": "上游 dev-r2 spine 立绘反和谐包（日服原装高分辨率贴图 + 对应 skel/atlas），整包替换；已按当前官方 Crc 登记。"
+  },
+  "prologgroup-assets-_mx-addressableasset-uis-00_images-imagefont-_mxprolog-2026-06-04_assets_all_2403408782.bundle": {
+    "based_on": "upstream-up",
+    "note": "采用 UP 主的真彩色日服贴图版本（含 VICTORY/CONTINUE/WARNING 等角标）。贴图集合与官方 202611051844 完全一致，已校验结构兼容。"
+  },
+  "ui-_mxload-prefabs-2026-06-04_assets_all_492340801.bundle": {
+    "based_on": "faee2ac82f4d",
+    "note": "旧版 UI prefab（官方当前版本已删除 Label_Age 行）。含 UIPopupCharacterProfile / 2_Profile / Label_Age / Label_AgeT，用于在学员「简介」面板恢复「年龄」一行。74,480 B；官方当前 16,421 B。已在 MuMu 实测：年龄正常显示、无黑屏。"
+  },
+  "uis-01_common-03_nonequipment-_mxload-textures-2026-06-04_assets_all_2254605384.bundle": {
+    "based_on": "upstream-up",
+    "note": "采用 UP 主的真彩色日服贴图版本（含 VICTORY/CONTINUE/WARNING 等角标）。贴图集合与官方 202611051844 完全一致，已校验结构兼容。"
   }
 }
