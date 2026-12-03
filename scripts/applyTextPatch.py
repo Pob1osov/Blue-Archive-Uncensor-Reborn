@@ -361,6 +361,13 @@ NICK_RULES = [
     ("提翡", "提法"),
 ]
 
+# LocalizeEtcSchema 专用的等长替换（原地覆盖，不动偏移）。
+# Boss 名「提翡瑞」(9B) -> 「TIPHARETH」(9B)：日服开场横幅就是英文写法。
+ETC_EQUAL_RULES = [
+    ("提翡瑞", "TIPHARETH"),
+]
+
+
 # 执行完必须为 0 的旧词；非 0 说明规则漏了或顺序错了
 #
 # 注意：这里只校验 LocalizeDBSchema（文本层）。
@@ -905,6 +912,35 @@ def write_change_counter(path: Path, value: bytes) -> None:
         fh.write(value)
 
 
+def apply_localize_etc_equal_layer(cur, rules) -> int:
+    """只在 LocalizeEtcSchema 里做等长字节覆盖（原地改，不重排 flatbuffer）。"""
+    for old, new in rules:
+        ob, nb = old.encode("utf-8"), new.encode("utf-8")
+        if len(ob) != len(nb):
+            raise RuntimeError(
+                f"LocalizeEtc 等长替换 {old!r}->{new!r} 字节长度不等，已中止")
+
+    table = "LocalizeEtcDBSchema"
+    changed = 0
+    for rowid, blob in cur.execute(
+            f'SELECT rowid, Bytes FROM "{table}"').fetchall():
+        if not blob:
+            continue
+        data = bytes(blob)
+        new_data = data
+        hit = 0
+        for old, new in rules:
+            ob, nb = old.encode("utf-8"), new.encode("utf-8")
+            if ob in new_data:
+                hit += new_data.count(ob)
+                new_data = new_data.replace(ob, nb)
+        if new_data != data:
+            cur.execute(f'UPDATE "{table}" SET Bytes=? WHERE rowid=?',
+                        (sqlite3.Binary(new_data), rowid))
+            changed += 1
+    return changed
+
+
 def main() -> int:
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else None
     if target is None:
@@ -928,6 +964,12 @@ def main() -> int:
 
     # flatbuffer 变长替换（提翡瑞/庚 等）
 
+
+    # LocalizeEtc 等长覆盖（提翡瑞 -> TIPHARETH）：必须在变长层之前，
+    # 否则 flex 会先追加一条 提法瑞特，而客户端仍读原串偏移。
+    etc_equal = apply_localize_etc_equal_layer(cur, ETC_EQUAL_RULES)
+    con.commit()
+    print(f"[TEXT] Etc等长层   : {etc_equal} 行")
 
     fb_changed = apply_flatbuffer_layer(cur, FLATBUFFER_FLEX_RULES)
 
