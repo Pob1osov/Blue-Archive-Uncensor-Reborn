@@ -912,34 +912,57 @@ def write_change_counter(path: Path, value: bytes) -> None:
         fh.write(value)
 
 
-def apply_localize_etc_equal_layer(cur, rules) -> int:
-    """只在 LocalizeEtcSchema 里做等长字节覆盖（原地改，不重排 flatbuffer）。"""
-    for old, new in rules:
-        ob, nb = old.encode("utf-8"), new.encode("utf-8")
-        if len(ob) != len(nb):
-            raise RuntimeError(
-                f"LocalizeEtc 等长替换 {old!r}->{new!r} 字节长度不等，已中止")
+def apply_localize_etc_equal_layer(cur, rules):
+    """LocalizeEtc 原地改名：允许变长，但必须靠原串后面的 0x00 填充吸收。
 
-    table = "LocalizeEtcDBSchema"
+    flatbuffer 字符串 = [4 字节长度][内容][0x00]。官方库里 boss 名这类短串
+    后面通常跟着若干 0x00 填充，够长就能原地写长，不动任何 uoffset。
+    填充不够就直接跳过（宁可不改，也不能把后面的数据写坏）。
+    """
     changed = 0
-    for rowid, blob in cur.execute(
-            f'SELECT rowid, Bytes FROM "{table}"').fetchall():
-        if not blob:
+    cur.execute("SELECT Key, Bytes FROM LocalizeEtcDBSchema")
+    rows = cur.fetchall()
+    for key, blob in rows:
+        if not isinstance(blob, (bytes, bytearray)):
             continue
-        data = bytes(blob)
-        new_data = data
-        hit = 0
+        b = bytearray(blob)
+        touched = False
         for old, new in rules:
             ob, nb = old.encode("utf-8"), new.encode("utf-8")
-            if ob in new_data:
-                hit += new_data.count(ob)
-                new_data = new_data.replace(ob, nb)
-        if new_data != data:
-            cur.execute(f'UPDATE "{table}" SET Bytes=? WHERE rowid=?',
-                        (sqlite3.Binary(new_data), rowid))
+            prefix = len(ob).to_bytes(4, "little")
+            start = 0
+            while True:
+                i = b.find(prefix + ob, start)
+                if i < 0:
+                    break
+                need = len(nb) - len(ob)
+                tail = i + 4 + len(ob)
+                # 原串后面至少要有 len(ob)+1 个填充，且多出来的 need 字节必须是 0
+                ok = False
+                if need <= 0:
+                    ok = True
+                else:
+                    room = 0
+                    j = tail
+                    while j < len(b) and b[j] == 0:
+                        room += 1
+                        j += 1
+                    ok = room >= need + 1
+                if not ok:
+                    start = i + 1
+                    continue
+                # 写出新长度 + 新内容 + 终止符，其余填充保持 0
+                b[i:i + 4] = len(nb).to_bytes(4, "little")
+                b[i + 4:i + 4 + len(nb)] = nb
+                for k in range(i + 4 + len(nb), i + 4 + len(ob) + 1 + max(0, need)):
+                    if k < len(b):
+                        b[k] = 0
+                touched = True
+                start = i + 4 + len(nb)
+        if touched:
+            cur.execute("UPDATE LocalizeEtcDBSchema SET Bytes=? WHERE Key=?", (bytes(b), key))
             changed += 1
     return changed
-
 
 def main() -> int:
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else None
