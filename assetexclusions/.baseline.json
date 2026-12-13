@@ -186,5 +186,9 @@
   "uis-01_common-03_nonequipment-_mxload-textures-2026-06-04_assets_all_2254605384.bundle": {
     "based_on": "upstream-up",
     "note": "采用 UP 主的真彩色日服贴图版本（含 VICTORY/CONTINUE/WARNING 等角标）。贴图集合与官方 202611051844 完全一致，已校验结构兼容。"
+  },
+  "ui-_mxload-prefabs-2026-06-04_assets_all_2022518488.bundle": {
+    "based_on": "43a9b02c5660",
+    "note": "取上游社区包（BlueArchiveCN-Uncensor-261125.zip）同名 UI prefab：仅改 Transform 数值——Momotalk.localPosition x 40→0、Btn_Information x -888→-708，让满幅 MomoTalk 贴图不再被 info 按钮压住；贴图未做缩放/裁剪。"
   }
 }
