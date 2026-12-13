@@ -346,6 +346,12 @@ FLATBUFFER_FLEX_RULES = [
     # 终止符已改为显式写入，并由 check_flex_terminators() 在写回前逐串校验。
     ("提翡瑞", "提法瑞特"),
     ("庚", "鹿江"),
+    # 2026-12-13 桃信/MomoTalk：文本层只管 LocalizeDBSchema，
+    # 官方库里「桃信」还散在 ScenarioScript/AcademyMessanger/LocalizeCharProfile/
+    # LocalizeEtc/ScenarioCharacterName/TutorialCharacterDialog。
+    # 变长层本来就遍历所有带 Bytes 列的表，放这里即可一次覆盖。
+    ("桃桃朋友", "MomoFriends"),
+    ("桃信", "MomoTalk"),
 ]
 
 
@@ -364,7 +370,7 @@ NICK_RULES = [
 # LocalizeEtcSchema 专用的等长替换（原地覆盖，不动偏移）。
 # Boss 名「提翡瑞」(9B) -> 「TIPHARETH」(9B)：日服开场横幅就是英文写法。
 ETC_EQUAL_RULES = [
-    ("提翡瑞", "TIPHARETH"),
+    ("提翡瑞", "提法瑞特"),
 ]
 
 
