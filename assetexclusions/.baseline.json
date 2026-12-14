@@ -190,5 +190,9 @@
   "ui-_mxload-prefabs-2026-06-04_assets_all_2022518488.bundle": {
     "based_on": "43a9b02c5660",
     "note": "取上游社区包（BlueArchiveCN-Uncensor-261125.zip）同名 UI prefab：仅改 Transform 数值——Momotalk.localPosition x 40→0、Btn_Information x -888→-708，让满幅 MomoTalk 贴图不再被 info 按钮压住；贴图未做缩放/裁剪。"
+  },
+  "ui-_mxload-prefabs-2026-06-04_assets_all_1444842477.bundle": {
+    "based_on": "14a7964e7a50",
+    "note": "取上游社区包（BlueArchiveCN-Uncensor-261125.zip）同名 UI prefab：角色简介页 Label_BirthT/Label_HobbyT/Label_HeightT 三个标签的 Y 各下移 73 px（与上游行距对齐）；未改贴图。"
   }
 }
